@@ -1,0 +1,120 @@
+/* Reset básico */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: linear-gradient(180deg,#5f7a12 0%, #9dc22b 55%, #0f1f1c 55%, #0a0d10 100%);
+  color:#e6f0e6;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding:40px 24px;
+}
+
+/* Contenedor central similar a la imagen */
+.frame{
+  max-width:1100px;
+  margin:0 auto;
+  background:linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.45));
+  border-radius:12px;
+  box-shadow:0 20px 60px rgba(3,6,5,0.6);
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,0.03);
+}
+
+.hero{
+  display:grid;
+  grid-template-columns: 1fr 420px;
+  gap:30px;
+  padding:48px;
+  align-items:center;
+  position:relative;
+  min-height:480px;
+  background-image: radial-gradient(circle at 30% 10%, rgba(255,255,255,0.03), transparent 8%),
+                    radial-gradient(circle at 70% 80%, rgba(0,0,0,0.08), transparent 12%);
+}
+
+.hero-left{ padding-right:12px; }
+
+h1{
+  font-size:48px;
+  line-height:1;
+  letter-spacing:1px;
+  color:#f6f8f5;
+  text-transform:uppercase;
+  font-weight:800;
+  text-shadow:0 6px 20px rgba(0,0,0,0.6);
+}
+.neon{ color:#d2ff16; }
+
+p.lead{
+  margin-top:14px;
+  color:rgba(230,240,230,0.9);
+  max-width:640px;
+}
+
+.cta-row{margin-top:22px;display:flex;gap:12px;align-items:center}
+.btn{
+  background:#d2ff16; color:#04210b; padding:10px 18px; border-radius:10px; font-weight:700; border:none; cursor:pointer; box-shadow:0 6px 18px rgba(11,15,8,0.35);
+}
+.btn.secondary{background:transparent;color:#d2ff16;border:1px solid rgba(210,255,22,0.12)}
+
+.hero-right{ display:flex;flex-direction:column;align-items:center;gap:18px;position:relative }
+
+.robot-card{
+  width:360px; background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.25));
+  border-radius:18px; padding:18px; box-shadow:inset 0 0 0 1px rgba(255,255,255,0.02), 0 8px 30px rgba(0,0,0,0.6);
+  display:flex;gap:14px;align-items:center
+}
+.robot-card img{width:140px;height:140px;object-fit:contain;border-radius:12px}
+.robot-meta{flex:1}
+.robot-meta h3{font-size:16px;margin-bottom:6px;color:#eafbe0}
+.robot-meta .rarity{background:rgba(0,0,0,0.35);padding:6px 10px;border-radius:999px;display:inline-block;font-weight:700}
+
+.stats{margin-top:6px;background:transparent;color:#cfecc6;text-align:left}
+.stats .item{font-weight:800;font-size:18px}
+.stats small{display:block;color:rgba(200,240,200,0.6);font-weight:600}
+
+/* Área principal con imagen grande centrada */
+.hero-center{
+  position:absolute;right:320px;bottom:12px;transform:translateY(6%);
+  pointer-events:none;
+}
+.hero-center img{width:330px;height:auto}
+
+/* Sección de input y lista (se asemeja a la sección interactiva de la imagen) */
+.list-section{
+  padding:36px 48px 60px;
+  background:linear-gradient(180deg,#07100f 0%, #08120f 100%);
+}
+
+.list-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.list-header h2{color:#e6f0e6;font-size:22px}
+
+.add-row{display:flex;gap:10px}
+#WriteProduct{flex:1;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);background:#0b1a18;color:#eafbe0;outline:none}
+#WriteProduct::placeholder{color:rgba(230,240,230,0.4)}
+
+.products{list-style:none;margin-top:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+
+.products li{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.25));
+  padding:14px;border-radius:12px;display:flex;align-items:center;gap:10px;position:relative;min-height:72px;
+}
+
+.products li span.text{flex:1;font-weight:700}
+.products li button{margin-left:8px;padding:8px 10px;border-radius:8px;border:none;cursor:pointer;font-weight:700}
+.products li button.delete{background:rgba(255,20,60,0.1);color:#ff6b6b}
+.products li button.edit{background:rgba(255,255,255,0.04);color:#dff1b2}
+.products li button.save{background:#d2ff16;color:#04210b}
+
+.products li.completed span.text{opacity:0.5;text-decoration:line-through}
+
+/* input edit dentro del li */
+.products li input[type='text']{flex:1;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+
+/* Responsivo */
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;min-height:420px;padding:30px}
+  .hero-center{display:none}
+  .hero-right{order:-1;margin-bottom:10px}
+}

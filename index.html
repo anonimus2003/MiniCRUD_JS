@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Inventario Ninja</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="frame">
+    <section class="hero">
+      <div class="hero-left">
+        <h1>Administra tu inventario<br><span class="neon">al estilo Ninja</span></h1>
+        <p class="lead">Este proyecto consiste en una aplicación web sencilla que permite crear, editar y eliminar productos de forma dinámica utilizando JavaScript puro y manipulación del DOM. El objetivo principal es demostrar el funcionamiento básico de un sistema CRUD (Create, Read, Update, Delete) </p>
+        <div class="cta-row">
+          <button class="btn" id="openAdd">Agregar Producto</button>
+          <button class="btn secondary" id="exportBtn">Exportar (.txt)</button>
+        </div>
+        <div class="stats" id="totalStat" style="margin-top:18px">
+          <div class="item">0+</div>
+          <small>Productos añadidos</small>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="robot-card">
+          <img src="img/ninja.png" alt="mascota ninja" id="robotImage">
+          <div class="robot-meta">
+            <h3>OlmeRuiz #2003</h3>
+            <div class="rarity">Date: 5/07/2025</div>
+            <div style="margin-top:8px;color:rgba(200,250,200,0.8)">Lista de ejemplo para tienda</div>
+          </div>
+        </div>
+
+        <div class="stats" style="text-align:center">
+          <div class="item">500+</div>
+          <small>items registrados históricos</small>
+        </div>
+
+      </div>
+
+      <div class="hero-center">
+        <img src="img/ninjaGrande.png" alt="ninja grande">
+      </div>
+    </section>
+
+    <section class="list-section">
+      <div class="list-header">
+        <h2>Lista de productos</h2>
+        <div style="color:rgba(200,240,200,0.7);font-weight:700">Administra fácilmente</div>
+      </div>
+
+      <div class="add-row">
+        <input id="WriteProduct" placeholder="Escribe el nombre del producto...">
+        <button class="btn" id="AddBtn">Agregar</button>
+      </div>
+
+      <ul id="lisProducts" class="products"></ul>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
